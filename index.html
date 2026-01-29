@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Baymack | სანტექნიკა, პროდუქტები და მომსახურება</title>
+  <meta name="description" content="Baymack თბილისში გთავაზობთ სანტექნიკის პროდუქციის გაყიდვას და პროფესიონალურ სანტექნიკურ მომსახურებას. გამჭვირვალე ფასები და სწრაფი სერვისი." />
+  <meta name="theme-color" content="#1f7ae0" />
+
+  <style>
+    :root{
+      --ink:#0b1f33;
+      --muted:#496174;
+      --brand:#1f7ae0;
+      --brand2:#2bb673;
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --line:#d9e2ec;
+      --ok:#0d7a4b;
+      --warn:#b45309;
+      --shadow:0 10px 30px rgba(11,31,51,.10);
+      --radius:18px;
+      --radius2:26px;
+      --max:1120px;
+      --yellow:#f6c343;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--ink);
+      background:var(--bg);
+      line-height:1.55;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .container{ width:min(var(--max), calc(100% - 40px)); margin:0 auto; }
+
+    .topbar{
+      background:linear-gradient(90deg, var(--brand), var(--brand2));
+      color:#fff;
+    }
+    .topbar .wrap{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:10px 0;
+      font-size:14px;
+    }
+    .topbar .wrap .mini{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      flex-wrap:wrap;
+      opacity:.95;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border:1px solid rgba(255,255,255,.25);
+      border-radius:999px;
+      background:rgba(255,255,255,.10);
+      white-space:nowrap;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(246,248,251,.86);
+      backdrop-filter:saturate(160%) blur(10px);
+      border-bottom:1px solid rgba(217,226,236,.65);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      background:conic-gradient(from 200deg, var(--brand2), var(--brand), var(--yellow));
+      box-shadow:0 8px 20px rgba(11,58,103,.20);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo:before{
+      content:"";
+      position:absolute;
+      inset:10px;
+      border-radius:12px;
+      border:2px solid rgba(255,255,255,.65);
+    }
+    nav ul{
+      list-style:none;
+      padding:0;
+      margin:0;
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    nav a{
+      color:var(--muted);
+      font-weight:650;
+      font-size:14px;
+      padding:10px 10px;
+      border-radius:12px;
+    }
+    nav a:hover{ background:rgba(11,58,103,.08); color:var(--ink); }
+
+    .actions{ display:flex; align-items:center; gap:10px; }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:var(--card);
+      color:var(--ink);
+      font-weight:750;
+      font-size:14px;
+      box-shadow:0 8px 20px rgba(11,31,51,.06);
+      cursor:pointer;
+    }
+    .btn.primary{
+      background:linear-gradient(90deg, var(--brand), var(--brand2));
+      color:#fff;
+      border:1px solid rgba(255,255,255,.20);
+      box-shadow:0 14px 30px rgba(14,90,166,.25);
+    }
+    .btn.small{ padding:10px 12px; font-size:13px; border-radius:12px; }
+
+    .menuBtn{ display:none; }
+
+    .hero{ padding:56px 0 28px; }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:26px;
+      align-items:stretch;
+    }
+    .heroCard{
+      background:var(--card);
+      border:1px solid rgba(217,226,236,.85);
+      border-radius:var(--radius2);
+      box-shadow:var(--shadow);
+      padding:28px;
+      position:relative;
+      overflow:hidden;
+    }
+    .heroCard:before{
+      content:"";
+      position:absolute;
+      inset:-120px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(31,122,224,.22), transparent 55%),
+        radial-gradient(circle at 90% 30%, rgba(43,182,115,.18), transparent 50%),
+        radial-gradient(circle at 40% 95%, rgba(246,195,67,.14), transparent 60%);
+      pointer-events:none;
+    }
+    .heroCard > *{ position:relative; }
+
+    .kicker{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      font-weight:800;
+      font-size:13px;
+      color:var(--brand);
+      background:rgba(31,122,224,.10);
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(31,122,224,.15);
+    }
+    h1{
+      margin:16px 0 12px;
+      font-size:42px;
+      line-height:1.10;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:16px;
+      max-width:62ch;
+    }
+    .heroRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top:18px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      margin-top:18px;
+    }
+    .stat{
+      background:rgba(255,255,255,.70);
+      border:1px solid rgba(217,226,236,.75);
+      border-radius:16px;
+      padding:12px;
+    }
+    .stat b{ font-size:18px; display:block; }
+    .stat span{ color:var(--muted); font-size:13px; }
+
+    .sideCard{
+      background:var(--card);
+      border:1px solid rgba(217,226,236,.85);
+      border-radius:var(--radius2);
+      box-shadow:var(--shadow);
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .sideCard h3{ margin:0; font-size:18px; }
+    .sideCard p{ margin:0; color:var(--muted); font-size:14px; }
+    .notice{
+      border-radius:16px;
+      padding:14px;
+      border:1px solid rgba(13,122,75,.25);
+      background:rgba(13,122,75,.08);
+      color:var(--ink);
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .notice b{ display:block; margin-bottom:2px; }
+    .hours{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:8px 12px;
+      padding:14px;
+      border-radius:16px;
+      border:1px solid rgba(217,226,236,.85);
+      background:rgba(246,248,251,.75);
+      font-size:14px;
+    }
+    .hours .muted{ color:var(--muted); }
+
+    section{ padding:34px 0; }
+    .sectionHead{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:14px;
+    }
+    .sectionHead h2{
+      margin:0;
+      font-size:26px;
+      letter-spacing:-.3px;
+    }
+    .sectionHead p{ margin:0; color:var(--muted); max-width:70ch; }
+
+    .grid3{ display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
+    .grid2{ display:grid; grid-template-columns: repeat(2, 1fr); gap:14px; }
+
+    .card{
+      background:var(--card);
+      border:1px solid rgba(217,226,236,.85);
+      border-radius:var(--radius);
+      box-shadow:0 10px 24px rgba(11,31,51,.08);
+      padding:16px;
+    }
+    .card h3{ margin:0 0 6px; font-size:16px; }
+    .card p{ margin:0; color:var(--muted); font-size:14px; }
+
+    .icon{
+      width:44px;
+      height:44px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      background:rgba(31,122,224,.10);
+      border:1px solid rgba(31,122,224,.14);
+      margin-bottom:10px;
+      color:var(--brand);
+    }
+
+    .price{
+      display:flex;
+      align-items:baseline;
+      gap:8px;
+      margin:10px 0 6px;
+    }
+    .price b{ font-size:28px; }
+    .price span{ color:var(--muted); font-size:13px; }
+
+    form{ display:grid; gap:10px; }
+    label{ font-weight:750; font-size:13px; color:var(--ink); }
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(217,226,236,.95);
+      background:#fff;
+      font:inherit;
+      outline:none;
+    }
+    input:focus, select:focus, textarea:focus{ border-color:rgba(31,122,224,.55); box-shadow:0 0 0 4px rgba(31,122,224,.12); }
+    textarea{ min-height:96px; resize:vertical; }
+    .row{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+    .help{ color:var(--muted); font-size:12px; }
+    .msg{
+      display:none;
+      margin-top:8px;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid rgba(13,122,75,.25);
+      background:rgba(13,122,75,.08);
+    }
+    .msg.show{ display:block; }
+
+    footer{
+      padding:28px 0 44px;
+      border-top:1px solid rgba(217,226,236,.85);
+      color:var(--muted);
+    }
+    .footGrid{ display:grid; grid-template-columns: 1.2fr .8fr; gap:14px; }
+    .footGrid a{ color:var(--muted); }
+    .footGrid a:hover{ color:var(--ink); }
+    .small{ font-size:13px; }
+
+    @media (max-width: 900px){
+      .heroGrid{ grid-template-columns:1fr; }
+      .grid3{ grid-template-columns:1fr; }
+      .grid2{ grid-template-columns:1fr; }
+      .row{ grid-template-columns:1fr; }
+      h1{ font-size:36px; }
+
+      nav ul{
+        position:fixed;
+        inset: 74px 18px auto 18px;
+        background:var(--card);
+        border:1px solid rgba(217,226,236,.95);
+        border-radius:18px;
+        box-shadow:var(--shadow);
+        padding:12px;
+        display:none;
+        flex-direction:column;
+        align-items:stretch;
+        gap:6px;
+      }
+      nav ul.open{ display:flex; }
+      nav a{ padding:12px 12px; }
+      .menuBtn{ display:inline-flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="wrap">
+        <div class="mini">
+          <span class="pill">📍 მომსახურების არეალი: თბილისი, საქართველო</span>
+          <span class="pill">✅ ლიცენზირებული და დაზღვეული</span>
+          <span class="pill">⏱ იმავე დღის ვიზიტები</span>
+        </div>
+        <a class="pill" href="tel:+995557639497" aria-label="დარეკეთ">📞 დარეკეთ: +995 557 639 497</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="მთავარი">
+          <span class="logo" aria-hidden="true"></span>
+          <span>
+            Baymack
+            <span style="display:block; font-weight:650; color:var(--muted); font-size:12px; letter-spacing:0;">პროდუქტები • სერვისი</span>
+          </span>
+        </a>
+
+        <nav aria-label="მთავარი ნავიგაცია">
+          <button class="btn small menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">☰ მენიუ</button>
+          <ul id="menu">
+            <li><a href="#services">სერვისები</a></li>
+            <li><a href="#pricing">ფასები</a></li>
+            <li><a href="#reviews">შეფასებები</a></li>
+            <li><a href="#areas">ზონა</a></li>
+            <li><a href="#book">დაჯავშნა</a></li>
+            <li><a href="#contact">კონტაქტი</a></li>
+          </ul>
+        </nav>
+
+        <div class="actions">
+          <a class="btn" href="#book">ფასის მოთხოვნა</a>
+          <a class="btn primary" href="tel:+995557639497">სასწრაფო ზარი</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <section class="hero" aria-label="ჰედერი">
+        <div class="heroGrid">
+          <div class="heroCard">
+            <div class="kicker">🛠 სწრაფი, სუფთა, გამჭვირვალე</div>
+            <h1>სანტექნიკური დახმარება, რომელსაც ენდობით, როცა ყველაზე მეტად გჭირდებათ.</h1>
+            <p class="sub">პროდუქციის გაყიდვა და ადგილზე მომსახურება თბილისში. დროულად მოვდივართ, ყველაფერს გასაგებად გიხსნით და სუფთად ვტოვებთ სივრცეს.</p>
+
+            <div class="heroRow">
+              <a class="btn primary" href="#book">დაჯავშნეთ ვიზიტი</a>
+              <a class="btn" href="#services">იხილეთ სერვისები</a>
+              <a class="btn" href="tel:+995557639497">დარეკეთ ახლავე</a>
+            </div>
+
+            <div class="stats" aria-label="მთავარი უპირატესობები">
+              <div class="stat"><b>24/7</b><span>სასწრაფო სერვისი</span></div>
+              <div class="stat"><b>წინასწარ</b><span>ფასის შეფასება</span></div>
+              <div class="stat"><b>სწრაფი</b><span>რეაგირება თბილისში</span></div>
+            </div>
+          </div>
+
+          <aside class="sideCard" aria-label="სწრაფი ინფორმაცია">
+            <div class="notice">
+              <div aria-hidden="true">🧯</div>
+              <div>
+                <b>სასწრაფო შემთხვევაა?</b>
+                <div class="small">თუ შესაძლებელია, გადაკეტეთ წყლის მთავარი ონკანი და დაგვირეკეთ. დაგეხმარებით პირველ ნაბიჯებში.</div>
+              </div>
+            </div>
+
+            <div class="hours" aria-label="სამუშაო საათები">
+              <div class="muted">ორშაბათი პარასკევი</div><div>08:00 18:00</div>
+              <div class="muted">შაბათი</div><div>09:00 14:00</div>
+              <div class="muted">კვირა</div><div>მხოლოდ სასწრაფო</div>
+              <div class="muted">რეაგირება</div><div>ჩვეულებრივ 2 საათზე ნაკლებში</div>
+            </div>
+
+            <div class="card" style="padding:16px;">
+              <div class="icon" aria-hidden="true">💧</div>
+              <h3>დღეს ყველაზე ხშირი მოთხოვნები</h3>
+              <p>ჟონვა, ტუალეტის ავზი,堵堵ილი ნიჟარები, შხაპის წნევა, ცხელი წყალი, ახალი ფიტინგები და მცირე განახლებები.</p>
+            </div>
+
+            <a class="btn" href="#pricing">ფასების ნახვა</a>
+            <a class="btn" href="#contact">მიწერეთ WhatsApp ზე</a>
+          </aside>
+        </div>
+      </section>
+
+      <section id="services" aria-label="სერვისები">
+        <div class="sectionHead">
+          <div>
+            <h2>სერვისები</h2>
+            <p>ხარისხიანი სანტექნიკური პროდუქცია და სანდო ადგილზე მომსახურება.</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="card">
+            <div class="icon" aria-hidden="true">🛒</div>
+            <h3>სანტექნიკის პროდუქცია</h3>
+            <p>ფიტინგები, მილები, ონკანები, ვენტილები, აქსესუარები და ყოველდღიური სანტექნიკური მარაგი.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">🛠</div>
+            <h3>სანტექნიკური მომსახურება</h3>
+            <p>მონტაჟი, შეკეთება, მოვლა, დიაგნოსტიკა და გაუმჯობესება.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">🧯</div>
+            <h3>სასწრაფო დახმარება</h3>
+            <p>სასწრაფო ჟონვა,堵堵ობები და ავარიები სწრაფი რეაგირებით თბილისში.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" aria-label="ფასები">
+        <div class="sectionHead">
+          <div>
+            <h2>ფასები</h2>
+            <p>პროდუქციის ფასები ფიქსირებულია. მომსახურების ღირებულება დამოკიდებულია სამუშაოს სირთულესა და მასალებზე.</p>
+          </div>
+          <a class="btn" href="#book">ფასის მიღება</a>
+        </div>
+
+        <div class="grid3">
+          <div class="card">
+            <h3>პროდუქცია</h3>
+            <div class="price"><b>ფიქსირებული</b><span>ფასები</span></div>
+            <p>გასაგები ფასები ყველა პროდუქციაზე, რომელიც იყიდება მაღაზიაში.</p>
+          </div>
+
+          <div class="card">
+            <h3>ოსტატის გამოძახება</h3>
+            <div class="price"><b>ცვლადი</b><span>სამუშაოს მიხედვით</span></div>
+            <p>საბოლოო ფასი დამოკიდებულია დროს, მასალებსა და სირთულეზე.</p>
+          </div>
+
+          <div class="card">
+            <h3>სასწრაფო სერვისი</h3>
+            <div class="price"><b>ინდივიდუალური</b><span>ფასი</span></div>
+            <p>სასწრაფო შემთხვევებზე ფასი განისაზღვრება მოკლე სატელეფონო შეფასების შემდეგ.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="reviews" aria-label="შეფასებები">
+        <div class="sectionHead">
+          <div>
+            <h2>რას ამბობენ მომხმარებლები</h2>
+            <p>ეს არის მაგალითები. შეგიძლიათ ჩაანაცვლოთ რეალური შეფასებებით.</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="card">
+            <h3>სწრაფი და სუფთა სერვისი</h3>
+            <p>პრობლემა სწრაფად მოაგვარეს და ყველაფერი წესრიგში დატოვეს.</p>
+            <p class="small" style="margin-top:10px; color:var(--muted);">მომხმარებელი, თბილისი</p>
+          </div>
+          <div class="card">
+            <h3>კარგი კომუნიკაცია</h3>
+            <p>ფასი წინასწარ დამიდასტურეს და დამატებითი ხარჯი არ ყოფილა.</p>
+            <p class="small" style="margin-top:10px; color:var(--muted);">მომხმარებელი, თბილისი</p>
+          </div>
+          <div class="card">
+            <h3>სწრაფი რეაგირება</h3>
+            <p>სასწრაფო შემთხვევაზე მალევე მოვიდნენ და ზიანი არ გაუარესდა.</p>
+            <p class="small" style="margin-top:10px; color:var(--muted);">მომხმარებელი, თბილისი</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="areas" aria-label="ზონა">
+        <div class="sectionHead">
+          <div>
+            <h2>მომსახურების ზონა</h2>
+            <p>შეგიძლიათ შეცვალოთ სია თქვენი რეალური ზონების მიხედვით.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h3>თბილისი და ახლომდებარე უბნები</h3>
+            <p>მთავარი უბნები და საცხოვრებელი რაიონები</p>
+          </div>
+          <div class="card">
+            <h3>ქალაქის გარეუბნები</h3>
+            <p>დიღომი, ლილო, ორთაჭალა, ავჭალა, ვარკეთილი და ახლომდებარე ზონები</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="book" aria-label="დაჯავშნა">
+        <div class="sectionHead">
+          <div>
+            <h2>დაჯავშნეთ ოსტატი</h2>
+            <p>მოგვწერეთ დეტალები და დროს დაგიდასტურებთ ზარით ან შეტყობინებით. ეს დემო ფორმა არაფერს ინახავს, მხოლოდ წარმატების შეტყობინებას აჩვენებს.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h3>ვიზიტის მოთხოვნა</h3>
+            <form id="bookingForm" novalidate>
+              <div class="row">
+                <div>
+                  <label for="name">სახელი</label>
+                  <input id="name" name="name" autocomplete="name" placeholder="თქვენი სახელი" required />
+                </div>
+                <div>
+                  <label for="phone">ტელეფონი</label>
+                  <input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+995 ..." required />
+                </div>
+              </div>
+
+              <div class="row">
+                <div>
+                  <label for="service">სერვისი</label>
+                  <select id="service" name="service" required>
+                    <option value="">აირჩიეთ</option>
+                    <option>პროდუქციის შეძენა</option>
+                    <option>ჟონვა ან შეკეთება</option>
+                    <option>堵堵ილი მილები</option>
+                    <option>ცხელი წყლის პრობლემა</option>
+                    <option>მონტაჟი</option>
+                    <option>სასწრაფო</option>
+                    <option>სხვა</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="time">სასურველი დრო</label>
+                  <select id="time" name="time" required>
+                    <option value="">აირჩიეთ</option>
+                    <option>დილა</option>
+                    <option>შუადღე</option>
+                    <option>ნაშუადღევი</option>
+                    <option>საღამო</option>
+                    <option>რაც შეიძლება მალე</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="address">მისამართი ან უბანი</label>
+                <input id="address" name="address" autocomplete="street-address" placeholder="უბანი, ქუჩა, კორპუსი" required />
+                <div class="help">რჩევა: თუ საჭიროა, მიუთითეთ პარკირების ინფორმაცია ან კოდის დეტალები.</div>
+              </div>
+
+              <div>
+                <label for="details">რა პრობლემა გაქვთ?</label>
+                <textarea id="details" name="details" placeholder="მაგალითად: სამზარეულოს ნიჟარა ნელა იცლება, გუშინ დაიწყო" required></textarea>
+              </div>
+
+              <button class="btn primary" type="submit">გაგზავნა</button>
+              <div class="msg" id="formMsg" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>დარეკვა გირჩევნიათ?</h3>
+            <p>ხშირად ტელეფონითვე ვგირჩევთ პირველ ნაბიჯებს და დაგეხმარებით ზიანის თავიდან აცილებაში.</p>
+            <div class="heroRow" style="margin-top:14px;">
+              <a class="btn primary" href="tel:+995557639497">დარეკეთ +995 557 639 497</a>
+              <a class="btn" id="waLink" href="#">WhatsApp</a>
+            </div>
+
+            <div class="card" style="margin-top:14px; background:rgba(246,195,67,.12); border-color:rgba(246,195,67,.30);">
+              <div class="icon" style="background:rgba(246,195,67,.16); border-color:rgba(246,195,67,.30); color:#8a5a00;" aria-hidden="true">🧾</div>
+              <h3>ჩვენი მოსვლამდე</h3>
+              <p>თუ უსაფრთხოა, გადაკეტეთ წყალი. გადაიღეთ პრობლემის ფოტო და გაათავისუფლეთ ადგილი ნიჟარის ქვეშ. ეს ზოგავს დროსა და ხარჯს.</p>
+            </div>
+
+            <div class="small" style="margin-top:12px; color:var(--muted);">
+              გსურთ, რომ ფორმამ რეალურად გაგზავნოს შეტყობინება? შესაძლებელია Formspree, Netlify Forms ან მარტივი სერვერის დაყენება.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" aria-label="კონტაქტი">
+        <div class="sectionHead">
+          <div>
+            <h2>კონტაქტი</h2>
+            <p>ქვემოთ შეგიძლიათ ჩაანაცვლოთ რეალური ბიზნეს დეტალებით.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h3>Baymack</h3>
+            <p class="small">თბილისი, საქართველო</p>
+            <div style="margin-top:12px; display:grid; gap:8px;">
+              <a class="btn" href="tel:+995557639497">📞 +995 557 639 497</a>
+              <a class="btn" href="mailto:hello@baymack.example">✉️ hello@baymack.example</a>
+              <a class="btn" href="https://www.google.com/maps" target="_blank" rel="noopener">📍 გახსენით რუკა</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>ხშირად დასმული კითხვები</h3>
+            <p class="small" style="margin:10px 0 0; color:var(--muted);">
+              აძლევთ ფასის შეფასებას? დიახ, მუშაობის დაწყებამდე ვადასტურებთ ფასს.
+              <br />მუშაობთ შაბათ კვირას? შაბათს შეზღუდულად, კვირას მხოლოდ სასწრაფო.
+              <br />დაზღვეული ხართ? დიახ, საჭიროების შემთხვევაში დოკუმენტაციასაც მოგაწვდით.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footGrid">
+          <div>
+            <div class="brand" style="gap:10px;">
+              <span class="logo" aria-hidden="true" style="width:36px; height:36px; border-radius:14px;"></span>
+              <div>
+                <div style="font-weight:850; color:var(--ink);">Baymack</div>
+                <div class="small">სანტექნიკის პროდუქცია და სერვისი თბილისში</div>
+              </div>
+            </div>
+            <div class="small" style="margin-top:12px;">© <span id="year"></span> Baymack. All rights reserved.</div>
+            <div class="small" style="margin-top:6px;">ვებ გვერდი შექმნა Amin Mamedovi</div>
+          </div>
+          <div class="small" style="display:grid; gap:8px; align-content:start;">
+            <a href="#services">სერვისები</a>
+            <a href="#pricing">ფასები</a>
+            <a href="#book">დაჯავშნა</a>
+            <a href="#contact">კონტაქტი</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      const menuBtn = document.getElementById('menuBtn');
+      const menu = document.getElementById('menu');
+      const year = document.getElementById('year');
+      const form = document.getElementById('bookingForm');
+      const msg = document.getElementById('formMsg');
+      const waLink = document.getElementById('waLink');
+
+      year.textContent = new Date().getFullYear();
+
+      function setMenu(open){
+        menu.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      menuBtn?.addEventListener('click', () => {
+        const open = !menu.classList.contains('open');
+        setMenu(open);
+      });
+
+      menu?.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => setMenu(false));
+      });
+
+      const whatsappNumber = '995557639497';
+      const defaultText = encodeURIComponent('გამარჯობა, მინდა ოსტატის დაჯავშნა. პრობლემა არის:');
+      waLink.href = `https://wa.me/${whatsappNumber}?text=${defaultText}`;
+      waLink.target = '_blank';
+      waLink.rel = 'noopener';
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        msg.classList.remove('show');
+        msg.textContent = '';
+
+        const data = Object.fromEntries(new FormData(form).entries());
+        const required = ['name','phone','service','time','address','details'];
+        const missing = required.filter(k => !String(data[k] || '').trim());
+
+        if(missing.length){
+          msg.textContent = 'გთხოვთ შეავსოთ ყველა ველი, რომ ვიზიტი დაგიდასტუროთ.';
+          msg.classList.add('show');
+          return;
+        }
+
+        const phoneClean = String(data.phone).replace(/\s+/g,'');
+        if(phoneClean.length < 8){
+          msg.textContent = 'გთხოვთ შეიყვანოთ სწორი ტელეფონის ნომერი.';
+          msg.classList.add('show');
+          return;
+        }
+
+        msg.textContent = 'მოთხოვნა მიღებულია. მალე დაგიკავშირდებით დროის დასადასტურებლად.';
+        msg.classList.add('show');
+        form.reset();
+      });
+
+      document.addEventListener('click', (e) => {
+        if(!menu || !menuBtn) return;
+        const t = e.target;
+        const isInside = menu.contains(t) || menuBtn.contains(t);
+        if(!isInside) setMenu(false);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape') setMenu(false);
+      });
+
+    })();
+  </script>
+</body>
+</html>
